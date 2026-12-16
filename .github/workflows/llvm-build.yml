@@ -45,9 +45,19 @@ jobs:
         if os.environ["EVENT_NAME"] == "workflow_dispatch":
             packages = ["llvm", "amd-codegen"]
         else:
-            changed = subprocess.check_output([
-                "git", "diff", "--name-only", os.environ["BASE_SHA"], os.environ["HEAD_SHA"]
-            ], text=True).splitlines()
+            base_sha = os.environ["BASE_SHA"]
+            head_sha = os.environ["HEAD_SHA"]
+            if base_sha == "0" * 40:
+                # GitHub uses the all-zero SHA for the first push to an empty
+                # repository.  Treat the root commit as the complete change
+                # set so package selection remains deterministic.
+                changed = subprocess.check_output([
+                    "git", "diff-tree", "--no-commit-id", "--name-only", "-r", head_sha
+                ], text=True).splitlines()
+            else:
+                changed = subprocess.check_output([
+                    "git", "diff", "--name-only", base_sha, head_sha
+                ], text=True).splitlines()
             packages = []
             if "cmake/llvm-build-info.json" in changed:
                 packages.append("llvm")
