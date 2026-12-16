@@ -1,0 +1,4 @@
+# Matching runtime for the isolated Triton 3.6.0 port.
+triton==3.6.0
+# The benchmark environment used CUDA 12.8 and PyTorch 2.11.0+cu128.
+# Install the appropriate CUDA wheel for the host from the official PyTorch index.

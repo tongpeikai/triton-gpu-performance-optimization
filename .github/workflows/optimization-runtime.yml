@@ -1,0 +1,20 @@
+name: optimization-runtime
+
+on:
+  push:
+    paths:
+      - 'python/triton/runtime/**'
+      - 'python/test/unit/test_*optimization*.py'
+      - 'python/test/unit/test_*benchmark*.py'
+  pull_request:
+
+jobs:
+  syntax-and-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install pytest
+      - run: python -m pytest -q -s --tb=short python/test/unit/test_runtime_optimization.py python/test/unit/test_gpu_benchmark_utils.py python/test/unit/test_performance_report.py

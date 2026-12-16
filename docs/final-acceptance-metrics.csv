@@ -1,0 +1,25 @@
+metric,value,unit,notes
+resource_candidates,8,count,3.6.0 port RTX 5080
+resource_filtered,2,count,deterministic block-thread limit
+resource_anomalies,0,count,no compiler resource exceptions
+budget_full_measurements,4,count,complete search
+budget_limited_measurements,1,count,max_measurements=1
+budget_full_tuning,2.318651256,seconds,1M-element input includes JIT and four measurements
+budget_limited_tuning,0.017482316,seconds,1M-element input includes JIT and one measurement
+budget_stable_p50_gap,8.0977,percent,limited versus complete selected kernel; negative result retained
+cache_first_measurements,1,count,cold isolated cache
+cache_repeat_measurements,0,count,process restart and disk hit
+cache_first_benchmark,1.122911930,seconds,cold benchmark time
+cache_repeat_benchmark,0.000001431,seconds,disk hit benchmark time
+singleflight_1_actual_compiles,1,count,one same-key request
+singleflight_4_actual_compiles,1,count,four same-key requests
+singleflight_4_merged,3,count,four same-key requests
+singleflight_4_wait_p95,20.0650,milliseconds,injected 20ms compile workload
+singleflight_8_actual_compiles,1,count,eight same-key requests
+singleflight_8_merged,7,count,eight same-key requests
+singleflight_8_wait_p95,20.1935,milliseconds,injected 20ms compile workload
+correctness_candidates,100,count,90 correct plus 10 injected errors
+correctness_errors_detected,10,count,100 percent detection
+correctness_false_rejects,0,count,0 percent normal rejection
+regression_normal,0,detected,2 percent change below 5 percent threshold
+regression_degraded,1,detected,20 percent artificial slowdown

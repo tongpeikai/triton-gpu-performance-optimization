@@ -1,0 +1,11 @@
+[
+  {"case":"pytorch_eager","tokens":16,"hidden":768,"p50_ms":0.178688,"p95_ms":0.508832,"mean_ms":0.222419,"kernels":"logical_chain","q_mismatch":0,"speedup_vs_eager":1.0,"p50_reduction_vs_eager_pct":0.0},
+  {"case":"triton_nonfused","tokens":16,"hidden":768,"p50_ms":0.043840,"p95_ms":0.176800,"mean_ms":0.067272,"kernels":2,"q_mismatch":0,"speedup_vs_eager":4.0748,"p50_reduction_vs_eager_pct":75.46,"speedup_vs_nonfused":1.0},
+  {"case":"triton_fused","tokens":16,"hidden":768,"p50_ms":0.027232,"p95_ms":0.051232,"mean_ms":0.032895,"kernels":1,"q_mismatch":0,"speedup_vs_eager":6.5617,"p50_reduction_vs_eager_pct":84.76,"speedup_vs_nonfused":1.6099,"p50_reduction_vs_nonfused_pct":37.88},
+  {"case":"pytorch_eager","tokens":128,"hidden":2048,"p50_ms":0.165248,"p95_ms":0.500160,"mean_ms":0.221298,"kernels":"logical_chain","q_mismatch":0,"speedup_vs_eager":1.0,"p50_reduction_vs_eager_pct":0.0},
+  {"case":"triton_nonfused","tokens":128,"hidden":2048,"p50_ms":0.045280,"p95_ms":0.118368,"mean_ms":0.058004,"kernels":2,"q_mismatch":0,"speedup_vs_eager":3.6484,"p50_reduction_vs_eager_pct":72.60,"speedup_vs_nonfused":1.0},
+  {"case":"triton_fused","tokens":128,"hidden":2048,"p50_ms":0.031936,"p95_ms":0.089760,"mean_ms":0.038449,"kernels":1,"q_mismatch":0,"speedup_vs_eager":5.1743,"p50_reduction_vs_eager_pct":80.67,"speedup_vs_nonfused":1.4178,"p50_reduction_vs_nonfused_pct":29.47},
+  {"case":"pytorch_eager","tokens":512,"hidden":4096,"p50_ms":0.174144,"p95_ms":0.536032,"mean_ms":0.209400,"kernels":"logical_chain","q_mismatch":0,"speedup_vs_eager":1.0,"p50_reduction_vs_eager_pct":0.0},
+  {"case":"triton_nonfused","tokens":512,"hidden":4096,"p50_ms":0.039904,"p95_ms":0.066880,"mean_ms":0.042898,"kernels":2,"q_mismatch":1,"speedup_vs_eager":4.3644,"p50_reduction_vs_eager_pct":77.08,"speedup_vs_nonfused":1.0},
+  {"case":"triton_fused","tokens":512,"hidden":4096,"p50_ms":0.030688,"p95_ms":0.123680,"mean_ms":0.046187,"kernels":1,"q_mismatch":1,"speedup_vs_eager":5.6747,"p50_reduction_vs_eager_pct":82.38,"speedup_vs_nonfused":1.3003,"p50_reduction_vs_nonfused_pct":23.10}
+]
