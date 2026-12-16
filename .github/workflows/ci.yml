@@ -9,8 +9,10 @@ on:
   push:
     branches: [main]
 concurrency:
-  group: ${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  # Keep a new main commit from being blocked by a stuck matrix run from a
+  # previous commit; each commit still runs its complete required matrix.
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 permissions: read-all
 
 jobs:
