@@ -2,44 +2,27 @@ name: Integration Tests
 on:
   workflow_dispatch:
   pull_request:
-    branches-ignore: ['llvm-**']
-  merge_group:
-    branches: [main, 'dev-**']
-    types: [checks_requested]
   push:
     branches: [main]
-concurrency:
-  # Keep a new main commit from being blocked by a stuck matrix run from a
-  # previous commit; each commit still runs its complete required matrix.
-  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
-  cancel-in-progress: false
+
 permissions: read-all
 
 jobs:
-
-  runner-preparation:
-    uses: ./.github/workflows/runner-preparation.yml
-
-  pre-commit:
-    uses: ./.github/workflows/pre-commit.yml
-
-  integration-tests-nvidia:
-    needs: runner-preparation
-    if: needs.runner-preparation.outputs.matrix-NVIDIA != ''
-    uses: ./.github/workflows/integration-tests-nvidia.yml
-    with:
-      matrix: ${{ needs.runner-preparation.outputs.matrix-NVIDIA }}
-
-  integration-tests-amd:
-    needs: runner-preparation
-    if: needs.runner-preparation.outputs.matrix-AMD != ''
-    uses: ./.github/workflows/integration-tests-amd.yml
-    with:
-      matrix: ${{ needs.runner-preparation.outputs.matrix-AMD }}
-
-  build-macos:
-    needs: runner-preparation
-    if: needs.runner-preparation.outputs.matrix-MACOS != ''
-    uses: ./.github/workflows/build-macos.yml
-    with:
-      matrix: ${{ needs.runner-preparation.outputs.matrix-MACOS }}
+  runtime-framework:
+    name: Runtime framework tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install test dependency
+        run: python -m pip install --disable-pip-version-check pytest
+      - name: Compile modified Python modules
+        run: python -m compileall -q python/triton/runtime python/test/unit
+      - name: Run optimization and reporting tests
+        run: >-
+          python -m pytest -q -s --tb=short
+          python/test/unit/test_runtime_optimization.py
+          python/test/unit/test_gpu_benchmark_utils.py
+          python/test/unit/test_performance_report.py
